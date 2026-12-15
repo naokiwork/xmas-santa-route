@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リンクプレビュー画像 public/og.png（1200x630）の元。Chrome のヘッドレスで撮影する -->
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:"Hiragino Maru Gothic ProN",sans-serif}
+  .og{position:relative;width:1200px;height:630px;color:#f4f1ff;background:linear-gradient(#050b24,#0b1533 55%,#2a3a78)}
+  .og i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff}
+  .t{position:absolute;left:70px;top:150px}
+  h1{margin:0;font-size:104px;letter-spacing:.06em;text-shadow:0 4px 30px rgba(255,209,102,.5)}
+  p{margin:18px 0 0;font-size:40px;color:#ffd166}
+  svg{position:absolute;right:60px;top:95px}
+  .moon{position:absolute;left:60px;top:40px;width:60px;height:60px;border-radius:50%;box-shadow:-14px 8px 0 0 #fff4c9}
+</style></head>
+<body><div class="og" id="og"><div class="moon"></div>
+<div class="t"><h1>今夜の<br>サンタ便</h1><p>ひと筆で、全部の家へ 🛷🎁</p></div>
+<svg width="440" height="440" viewBox="0 0 400 400" id="b"></svg></div>
+<script>
+  const og=document.getElementById('og');
+  for(let i=0;i<90;i++){const s=document.createElement('i');s.style.left=Math.random()*1200+'px';s.style.top=Math.random()*630+'px';s.style.opacity=.3+Math.random()*.7;og.appendChild(s)}
+  const b=document.getElementById('b'), NS='http://www.w3.org/2000/svg';
+  const mk=(t,a,p=b)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+  mk('rect',{x:0,y:0,width:400,height:400,rx:24,fill:'rgba(255,255,255,.07)',stroke:'rgba(255,255,255,.15)','stroke-width':2});
+  const trees=new Set([5,10]), route=[0,4,8,12,13,14,15,11,7,3,2];
+  route.slice(0,-1).forEach((c,i)=>{});
+  for(let c=0;c<16;c++){const g=mk('g',{transform:`translate(${(c%4)*100} ${((c/4)|0)*100})`});
+    if(trees.has(c)){mk('path',{d:'M50 14 L74 50 L62 50 L80 80 L20 80 L38 50 L26 50 Z',fill:'#1f6b4a'},g);mk('path',{d:'M50 14 L60 30 Q50 26 40 30 Z',fill:'#e8f1ff'},g);continue}
+    if(c===0)continue;
+    const lit=route.indexOf(c)>=0&&route.indexOf(c)<11;
+    mk('rect',{x:24,y:52,width:52,height:30,rx:3,fill:lit?'#5b4688':'#3b2f5c'},g);
+    mk('path',{d:'M17 54 L50 26 L83 54 Z',fill:'#6b2738'},g);
+    mk('path',{d:'M16 54 L50 25 L84 54 L78 57 Q50 38 22 57 Z',fill:'#f4f8ff'},g);
+    mk('rect',{x:42,y:60,width:16,height:13,rx:2,fill:lit?'#ffd166':'#1a1430'},g);
+  }
+  const pts=route.slice(0,11).map(c=>`${(c%4)*100+50},${((c/4)|0)*100+50}`).join(' ');
+  mk('polyline',{points:pts,fill:'none',stroke:'#ffd166','stroke-width':14,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.85});
+  const h=route[10]; const tx=mk('text',{x:(h%4)*100+50,y:((h/4)|0)*100+50,'font-size':52,'text-anchor':'middle','dominant-baseline':'central'}); tx.textContent='🛷';
+</script></body></html>
