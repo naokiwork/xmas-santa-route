@@ -8,10 +8,16 @@
   <meta name="description" content="夜明けまでに、すべての家にひと筆でプレゼントを届けよう。毎日かわる今夜のルートに挑戦。">
   <meta property="og:title" content="今夜のサンタ便 🛷 一筆書きパズル">
   <meta property="og:description" content="夜明けまでに、すべての家にひと筆でプレゼントを届けよう。毎日かわる今夜のルート。">
-  <meta property="og:image" content="/og.png">
+  <meta property="og:image" content="https://xmas-santa-route.naokiondawork.workers.dev/og.png">
+  <meta property="og:url" content="https://xmas-santa-route.naokiondawork.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://xmas-santa-route.naokiondawork.workers.dev/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛷</text></svg>">
-  <link rel="stylesheet" href="/style.css?v=2">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="サンタ便">
+  <link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
   <div class="sky" id="sky" aria-hidden="true">
@@ -64,6 +70,7 @@
         <button type="button" class="chip" data-size="6">6×6</button>
         <button type="button" class="chip" data-size="7">7×7</button>
       </div>
+      <a class="hub-link" href="https://xmas-hub.naokiondawork.workers.dev/">🎁 ほかのクリスマスアプリ</a>
     </div>
   </div>
 
@@ -83,9 +90,10 @@
         <button type="button" class="chip" data-size="7">7×7</button>
       </div>
       <p class="tomorrow">次の「今夜のルート」は明日の0時に届きます</p>
+      <a class="hub-link" href="https://xmas-hub.naokiondawork.workers.dev/">🎁 ほかのクリスマスアプリ</a>
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js?v=2"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>

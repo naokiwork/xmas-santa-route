@@ -1,3 +1,4 @@
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 (() => {
   'use strict';
 
@@ -489,6 +490,7 @@
     toastT = setTimeout(() => t.classList.remove('show'), 1800);
   }
   function snowBurst() {
+    if (reduceMotion) return;
     const r = board.getBoundingClientRect();
     for (let i = 0; i < 40; i++) {
       const s = document.createElement('div');
