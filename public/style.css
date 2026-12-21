@@ -134,3 +134,24 @@ body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---- 全アプリ共通：スマホ表示の仕上げ ---- */
+/* 通知（トースト）が画面の半分の幅で折り返さないように */
+.toast { width: max-content; max-width: min(90vw, 440px); text-align: center; }
+/* 見出しや説明文の最後に1文字だけ残る改行を防ぐ */
+h1, h2, h3, .sub, .hint, .tip, .lead { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* お知らせが「0 / 28 軒」の表示に重ならないように少し上へ */
+.toast { bottom: calc(118px + env(safe-area-inset-bottom)); }
+/* スマホ横向き：盤面を左、情報とボタンを右に並べて、盤面を大きく */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app { display: grid; grid-template-columns: auto minmax(220px, 300px); grid-template-rows: 1fr auto auto 1fr; column-gap: 24px; justify-content: center; align-items: center; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .board-wrap { grid-column: 1; grid-row: 1 / -1; padding: 0; }
+  .board { width: calc(100vh - 24px); width: calc(100dvh - 24px); }
+  .top { grid-column: 2; grid-row: 1; align-self: end; width: 100%; }
+  .status { grid-column: 2; grid-row: 2; text-align: center; }
+  .controls { grid-column: 2; grid-row: 3; align-self: start; flex-wrap: wrap; justify-content: center; }
+  .toast { left: auto; right: calc(12px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 300px; transform: translateY(10px); }
+  .toast.show { transform: none; }
+}
